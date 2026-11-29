@@ -1,34 +1,30 @@
-<div align="center">
+### Bhargavi Sriram
 
-  ## Data Engineer · Streaming (Flink/Kafka) · Applied AI (RAG/LLM/Agents) · Open Source Contributor
+Data engineer moving into ML engineering. Most of my work is about whether SQL and data stay correct across engines: fixing backend behaviour in [Ibis](https://github.com/ibis-project/ibis), and now building ML training data and evaluations that are checked by execution rather than by eye.
 
-*Building real-time data pipelines, intelligent agents, and production-ready ML systems — and contributing fixes upstream to the tools they run on.*
+[Portfolio](https://bhargaviHQ.github.io) · [Hugging Face](https://huggingface.co/bhargavis)
 
-[![Portfolio](https://img.shields.io/badge/Portfolio-bhargavihq.github.io-0A66C2?style=flat-square&logo=githubpages&logoColor=white)](https://bhargaviHQ.github.io)
-[![GitHub](https://img.shields.io/badge/GitHub-bhargaviHQ-181717?style=flat-square&logo=github)](https://github.com/bhargaviHQ)
+#### Now
 
-**Contributor to [Ibis](https://github.com/ibis-project/ibis)** — the portable dataframe library used across the modern data stack.
-Also actively contributing to [Polars](https://github.com/pola-rs/polars).
+[**duckdb-text2sql**](https://github.com/bhargaviHQ/huggingface-projects/tree/main/duckdb-text2sql): a small text-to-SQL model for DuckDB that is scored by running its SQL and comparing the result, not by matching text.
 
-</div>
+- Converted Spider from SQLite to DuckDB and kept only the queries that return the same rows on both engines: [6,339 verified training examples](https://huggingface.co/datasets/bhargavis/spider-duckdb)
+- Generated [DuckDB-specific examples](https://huggingface.co/datasets/bhargavis/duckdb-text2sql-synth) (list and struct columns, `QUALIFY`, lambdas), each checked against a second, independently written query
+- Fine-tuning Qwen3.5-0.8B with LoRA next, then reinforcement learning with execution rewards ([roadmap](https://github.com/bhargaviHQ/huggingface-projects/blob/main/duckdb-text2sql/ROADMAP.md))
 
----
+#### Open source
 
-## Open Source Contributions
+Five merged pull requests in [Ibis](https://github.com/ibis-project/ibis), mostly SQL compilation and backend correctness, and open ones in Ibis and [Polars](https://github.com/pola-rs/polars). A few I learned the most from:
 
-| Project | Contribution | Status |
-|---------|--------------|--------|
-| [**Ibis**](https://github.com/ibis-project/ibis) | [Add multi-column `on` support to `upsert()` for SQL backends](https://github.com/ibis-project/ibis/pull/12123) | ✅ Merged |
-| [**Ibis**](https://github.com/ibis-project/ibis) | [Normalize null array elements in pandas conversion, fixing array/struct results on PySpark, Polars, DataFusion & Postgres](https://github.com/ibis-project/ibis/pull/12122) | ✅ Merged |
-| [**Ibis**](https://github.com/ibis-project/ibis) | [Render bare `STDEV`/`STDDEV` as sample standard deviation on MSSQL & Oracle](https://github.com/ibis-project/ibis/pull/12161) | ✅ Merged |
-| [**Ibis**](https://github.com/ibis-project/ibis) | [Fix `RECURSIVE` CTE handling when rebuilding `WITH` clauses in `.sql()`](https://github.com/ibis-project/ibis/pull/12041) | ✅ Merged |
-| [**Ibis**](https://github.com/ibis-project/ibis) | [Add test coverage for `create_table` with a database tuple](https://github.com/ibis-project/ibis/pull/12013) | ✅ Merged |
-| [**Ibis**](https://github.com/ibis-project/ibis) | [Support non-string and null values in `pivot_wider` `names_from`](https://github.com/ibis-project/ibis/pull/12142) | In Review |
-| [**Polars**](https://github.com/pola-rs/polars) | [Fix schema mismatch in `list.set_operation` with mismatched element dtypes](https://github.com/pola-rs/polars/pull/29116) | In Review |
+- [Sample vs population standard deviation on MSSQL and Oracle](https://github.com/ibis-project/ibis/pull/12161): `STDEV` in user SQL was silently compiled to the population version. Tested on every backend.
+- [Multi-column `on` for `upsert()`](https://github.com/ibis-project/ibis/pull/12123): new API support across SQL backends.
+- [Null elements in array results](https://github.com/ibis-project/ibis/pull/12122): arrays with nulls from PySpark over Spark Connect came back as floats with `NaN` instead of integers and nulls.
 
----
+[All my upstream pull requests](https://github.com/search?q=is%3Apr+author%3AbhargaviHQ+-user%3AbhargaviHQ&type=pullrequests)
 
-## Recent Projects
+#### Other projects
 
-- [**Flink OpenSky Vector Stream**](https://github.com/bhargaviHQ/flink-opensky-vector-stream): Flink + Kafka pipeline over live ADS-B flight data
-- [**GDELT Vector Stream**](https://github.com/bhargaviHQ/gdelt-vector-stream): GDELT news ingestion with embeddings and a RAG query layer
+- [**Flink OpenSky Vector Stream**](https://github.com/bhargaviHQ/flink-opensky-vector-stream): Flink and Kafka pipeline over live ADS-B flight data, with anomaly detection
+- [**GDELT Vector Stream**](https://github.com/bhargaviHQ/gdelt-vector-stream): real-time geographic sentiment tracker over the GDELT knowledge graph, indexed in Pinecone
+- [**Deep Dive Lakehouse**](https://github.com/bhargaviHQ/deep-dive-lakehouse): interactive demo of how partitioning, compression, pre-aggregation and star schemas change query performance
+- [**Nizhal**](https://github.com/bhargaviHQ/Nizhal): fully local desktop assistant with retrieval over your own files
