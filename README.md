@@ -2,7 +2,7 @@
 
 Data engineer moving into ML engineering. Most of my work is about whether SQL and data stay correct across engines: fixing backend behaviour in [Ibis](https://github.com/ibis-project/ibis), and now building ML training data and evaluations that are checked by execution rather than by eye.
 
-[Portfolio](https://bhargaviHQ.github.io) · [Hugging Face](https://huggingface.co/bhargavis)
+[Portfolio](https://bhargaviHQ.github.io) · [LinkedIn](https://www.linkedin.com/in/bhargavi-sriram/) · [Hugging Face](https://huggingface.co/bhargavis)
 
 #### Now
 
@@ -27,4 +27,3 @@ Five merged pull requests in [Ibis](https://github.com/ibis-project/ibis), mostl
 - [**Flink OpenSky Vector Stream**](https://github.com/bhargaviHQ/flink-opensky-vector-stream): Flink and Kafka pipeline over live ADS-B flight data, with anomaly detection
 - [**GDELT Vector Stream**](https://github.com/bhargaviHQ/gdelt-vector-stream): real-time geographic sentiment tracker over the GDELT knowledge graph, indexed in Pinecone
 - [**Deep Dive Lakehouse**](https://github.com/bhargaviHQ/deep-dive-lakehouse): interactive demo of how partitioning, compression, pre-aggregation and star schemas change query performance
-- [**Nizhal**](https://github.com/bhargaviHQ/Nizhal): fully local desktop assistant with retrieval over your own files
