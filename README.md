@@ -8,9 +8,10 @@ Data engineer moving into ML engineering. Most of my work is about whether SQL a
 
 [**duckdb-text2sql**](https://github.com/bhargaviHQ/huggingface-projects/tree/main/duckdb-text2sql): a small text-to-SQL model for DuckDB that is scored by running its SQL and comparing the result, not by matching text.
 
-- Converted Spider from SQLite to DuckDB and kept only the queries that return the same rows on both engines: [6,339 verified training examples](https://huggingface.co/datasets/bhargavis/spider-duckdb)
+- Converted Spider from SQLite to DuckDB and kept only the queries that return the same rows on both engines: [6,195 verified training examples](https://huggingface.co/datasets/bhargavis/spider-duckdb)
 - Generated [DuckDB-specific examples](https://huggingface.co/datasets/bhargavis/duckdb-text2sql-synth) (list and struct columns, `QUALIFY`, lambdas), each checked against a second, independently written query
-- Fine-tuning Qwen3.5-0.8B with LoRA next, then reinforcement learning with execution rewards ([roadmap](https://github.com/bhargaviHQ/huggingface-projects/blob/main/duckdb-text2sql/ROADMAP.md))
+- Fine-tuned Qwen3.5-0.8B with LoRA: execution accuracy on unseen databases went from 33% to 67%, and on hand-written questions from 30% to 60%. Error analysis of the first run drove data changes for the second, which took hard questions from 1 of 13 to 6 of 13
+- Next: reinforcement learning with execution rewards ([roadmap](https://github.com/bhargaviHQ/huggingface-projects/blob/main/duckdb-text2sql/ROADMAP.md))
 
 #### Open source
 
