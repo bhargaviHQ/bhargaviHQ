@@ -15,7 +15,14 @@ Data engineer moving into ML engineering. Most of my work is about whether SQL a
 
 #### Open source
 
-Five merged pull requests in [Ibis](https://github.com/ibis-project/ibis), mostly SQL compilation and backend correctness, and open ones in Ibis and [Polars](https://github.com/pola-rs/polars). A few I learned the most from:
+Contributor to [Apache Airflow](https://github.com/apache/airflow), where I work on the SQL operators and data-quality checks, and to [Ibis](https://github.com/ibis-project/ibis), with five merged pull requests, mostly SQL compilation and backend correctness. I also have an open pull request in [Polars](https://github.com/pola-rs/polars).
+
+**Airflow**
+
+- [NULL metrics in `SQLIntervalCheckOperator`](https://github.com/apache/airflow/pull/78944) (merged): the check now fails cleanly when a metric is NULL. The same fix for [threshold checks](https://github.com/apache/airflow/pull/78322) is in review, and I wrote up the [inconsistent NULL handling across the check operators](https://github.com/apache/airflow/issues/79099).
+- [SQLAlchemy statements in `SQLExecuteQueryOperator`](https://github.com/apache/airflow/pull/78249) (in review): pass a `select()` with bound parameters directly instead of a SQL string.
+
+**Ibis**
 
 - [Sample vs population standard deviation on MSSQL and Oracle](https://github.com/ibis-project/ibis/pull/12161): `STDEV` in user SQL was silently compiled to the population version. Tested on every backend.
 - [Multi-column `on` for `upsert()`](https://github.com/ibis-project/ibis/pull/12123): new API support across SQL backends.
