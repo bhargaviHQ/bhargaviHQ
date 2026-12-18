@@ -11,7 +11,7 @@ Data engineer moving into ML engineering. Most of my work is about whether SQL a
 - Converted Spider from SQLite to DuckDB and kept only the queries that return the same rows on both engines: [6,195 verified training examples](https://huggingface.co/datasets/bhargavis/spider-duckdb)
 - Generated [DuckDB-specific examples](https://huggingface.co/datasets/bhargavis/duckdb-text2sql-synth) (list and struct columns, `QUALIFY`, lambdas), each checked against a second, independently written query
 - Fine-tuned Qwen3.5-0.8B with LoRA: execution accuracy on unseen databases went from 33% to 67%, and on hand-written questions from 30% to 60%. Error analysis of the first run drove data changes for the second, which took hard questions from 1 of 13 to 6 of 13
-- Next: reinforcement learning with execution rewards ([roadmap](https://github.com/bhargaviHQ/huggingface-projects/blob/main/duckdb-text2sql/ROADMAP.md))
+- Continued training with reinforcement learning (GRPO) and an execution reward: 66.0% to 68.4% on 895 questions over unseen databases, compared in the same session ([adapter](https://huggingface.co/bhargavis/duckdb-text2sql-qwen3.5-0.8b-grpo))
 
 #### Open source
 
